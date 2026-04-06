@@ -1,0 +1,11 @@
+{{/* Usage: {{ partial "ad-slot.html" (dict "type" "leaderboard" "id" "ad-top") }} */}}
+{{ $type := .type | default "inline" }}
+{{ $id := .id | default "ad" }}
+<div class="ad-slot ad-slot-{{ $type }}" id="{{ $id }}">
+  <span>Advertisement</span>
+  {{/* Replace with real ad code:
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ .Site.Params.googleAdsClientId }}" crossorigin="anonymous"></script>
+    <ins class="adsbygoogle" data-ad-client="{{ .Site.Params.googleAdsClientId }}" data-ad-slot="XXXXX"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  */}}
+</div>

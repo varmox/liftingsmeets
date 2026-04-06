@@ -1,0 +1,18 @@
+{
+  "name": "liftingsmeets-crawler",
+  "version": "1.0.0",
+  "description": "Event crawler for LiftingMeets — scrapes Powerlifting, Hyrox, CrossFit & Strongman events",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "tail": "wrangler tail",
+    "db:create": "wrangler d1 create liftingsmeets-events",
+    "db:init": "wrangler d1 execute liftingsmeets-events --file=sql/schema.sql",
+    "db:init-local": "wrangler d1 execute liftingsmeets-events --local --file=sql/schema.sql",
+    "trigger": "curl -X POST http://localhost:8787/run"
+  },
+  "devDependencies": {
+    "wrangler": "^3.0.0"
+  }
+}

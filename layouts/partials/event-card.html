@@ -1,0 +1,23 @@
+{{ $sportColors := dict "powerlifting" "#E53E3E" "hyrox" "#ED8936" "crossfit" "#4299E1" "strongman" "#48BB78" }}
+{{ $sportIcons := dict "powerlifting" "&#127947;" "hyrox" "&#127939;" "crossfit" "&#128170;" "strongman" "&#129704;" }}
+{{ $sport := .Params.sport | default "powerlifting" }}
+{{ $color := index $sportColors $sport }}
+
+<article class="event-card" data-sport="{{ $sport }}" data-region="{{ .Params.region }}" data-level="{{ .Params.level }}">
+  <div class="event-card-image" style="background: linear-gradient(135deg, {{ $color }}22, {{ $color }}08);">
+    <span>{{ index $sportIcons $sport | safeHTML }}</span>
+    <span class="sport-badge" style="background: {{ $color }};">{{ $sport }}</span>
+  </div>
+  <div class="event-card-body">
+    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    <div class="event-meta">
+      <span><span class="meta-icon">&#128197;</span> {{ .Params.event_date | default (.Date.Format "Jan 2, 2006") }}</span>
+      <span><span class="meta-icon">&#128205;</span> {{ .Params.location | default "TBA" }}</span>
+      {{ if and .Params.organizer (ne .Params.organizer "N/A") }}<span><span class="meta-icon">&#127970;</span> {{ .Params.organizer }}</span>{{ end }}
+    </div>
+    <div class="event-card-footer">
+      <span class="event-level">{{ .Params.level | default "Open" }}</span>
+      <a href="{{ .RelPermalink }}" class="btn-details">Details &rarr;</a>
+    </div>
+  </div>
+</article>

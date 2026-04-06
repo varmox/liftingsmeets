@@ -1,0 +1,7 @@
+{{- $events := where .Site.RegularPages "Section" "events" -}}
+{{- $list := slice -}}
+{{- range $events -}}
+  {{- $item := dict "title" .Title "url" .RelPermalink "sport" .Params.sport "date" .Params.event_date "location" .Params.location "level" .Params.level "region" .Params.region -}}
+  {{- $list = $list | append $item -}}
+{{- end -}}
+{{- $list | jsonify -}}

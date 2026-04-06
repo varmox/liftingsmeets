@@ -1,0 +1,84 @@
+{{ define "main" }}
+{{ $sportColors := dict "powerlifting" "#E53E3E" "hyrox" "#ED8936" "crossfit" "#4299E1" "strongman" "#48BB78" }}
+{{ $sport := .Params.sport | default "powerlifting" }}
+{{ $color := index $sportColors $sport }}
+
+<section class="event-detail">
+  <div class="container">
+
+    <div class="event-detail-header">
+      <div class="event-detail-title">
+        <div class="event-detail-badges">
+          <span class="badge" style="background: {{ $color }}; color: #fff;">{{ $sport | title }}</span>
+          <span class="badge" style="background: rgba(255,255,255,0.08); color: var(--text-secondary);">{{ .Params.level | default "Open" }}</span>
+          {{ with .Params.region }}<span class="badge" style="background: rgba(255,255,255,0.08); color: var(--text-secondary);">{{ . | title }}</span>{{ end }}
+        </div>
+        <h1>{{ .Title }}</h1>
+        <p style="color: var(--text-secondary); font-size: 1.1rem; margin-top: 12px;">{{ .Params.summary | default .Description }}</p>
+      </div>
+
+      <div class="event-info-card">
+        <div class="info-row">
+          <span class="info-label">&#128197; Date</span>
+          <span class="info-value">{{ .Params.event_date | default "TBA" }}</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">&#128205; Location</span>
+          <span class="info-value">{{ .Params.location | default "TBA" }}</span>
+        </div>
+        {{ if and .Params.venue (ne .Params.venue "N/A") }}
+        <div class="info-row">
+          <span class="info-label">&#127970; Venue</span>
+          <span class="info-value">{{ .Params.venue }}</span>
+        </div>
+        {{ end }}
+        {{ if and .Params.organizer (ne .Params.organizer "N/A") }}
+        <div class="info-row">
+          <span class="info-label">&#128101; Organizer</span>
+          <span class="info-value">{{ .Params.organizer }}</span>
+        </div>
+        {{ end }}
+        {{ if and .Params.registration_url (ne .Params.registration_url "N/A") }}
+        <div class="info-row">
+          <span class="info-label">&#128279; Registration</span>
+          <span class="info-value"><a href="{{ .Params.registration_url }}" target="_blank" rel="noopener">Register &rarr;</a></span>
+        </div>
+        {{ end }}
+        {{ if and .Params.price (ne .Params.price "N/A") }}
+        <div class="info-row">
+          <span class="info-label">&#128176; Entry Fee</span>
+          <span class="info-value">{{ .Params.price }}</span>
+        </div>
+        {{ end }}
+
+        {{ if and .Params.registration_url (ne .Params.registration_url "N/A") }}
+        <div style="margin-top: 20px;">
+          <a href="{{ .Params.registration_url }}" class="btn-primary" style="display: block; text-align: center; width: 100%;" target="_blank" rel="noopener">Register Now</a>
+        </div>
+        {{ end }}
+      </div>
+    </div>
+
+    {{ partial "ad-slot.html" (dict "type" "leaderboard" "id" "ad-event-detail") }}
+
+    <div class="event-detail-content">
+      {{ .Content }}
+    </div>
+
+    <!-- Related Events -->
+    {{ $related := where (where .Site.RegularPages "Section" "events") "Params.sport" $sport }}
+    {{ $related = where $related ".RelPermalink" "ne" .RelPermalink }}
+    {{ if gt (len $related) 0 }}
+    <div style="margin-top: 64px;">
+      <h2 style="margin-bottom: 24px;">More {{ $sport | title }} Events</h2>
+      <div class="events-grid">
+        {{ range first 3 $related }}
+          {{ partial "event-card.html" . }}
+        {{ end }}
+      </div>
+    </div>
+    {{ end }}
+
+  </div>
+</section>
+{{ end }}

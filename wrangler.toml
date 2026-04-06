@@ -1,0 +1,35 @@
+# ==============================================
+# Cloudflare Pages — Hugo site config
+# ==============================================
+# This file is for the crawler Worker.
+# For Cloudflare Pages (Hugo), connect your GitHub repo
+# in the Cloudflare dashboard with these build settings:
+#   Framework preset: Hugo
+#   Build command: hugo
+#   Build output directory: public
+#   Environment variable: HUGO_VERSION = 0.139.0
+
+# ==============================================
+# Crawler Worker
+# ==============================================
+name = "liftingsmeets-crawler"
+main = "workers/crawler/src/index.js"
+compatibility_date = "2024-12-01"
+
+# Daily cron trigger — runs at 06:00 UTC every day
+[triggers]
+crons = ["0 6 * * *"]
+
+# D1 Database binding
+[[d1_databases]]
+binding = "DB"
+database_name = "liftingsmeets-events"
+database_id = "f78d0ff6-ed05-40a4-b866-648ac794cb62" # Fill after running: wrangler d1 create liftingsmeets-events
+
+# Environment variables (set via Cloudflare dashboard or wrangler secret)
+[vars]
+SITE_URL = "https://liftingsmeets.com"
+
+# Secrets (set via: wrangler secret put GITHUB_TOKEN)
+# GITHUB_TOKEN — GitHub Personal Access Token (repo scope)
+# GITHUB_REPO — e.g. "yourusername/liftingsmeets"

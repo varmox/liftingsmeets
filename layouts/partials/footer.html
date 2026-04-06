@@ -1,0 +1,49 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo"><span>LIFTING</span>MEETS</div>
+        <p>The #1 directory for strength and fitness competitions worldwide. Find your next Powerlifting, Hyrox, CrossFit, or Strongman event.</p>
+        <div class="newsletter-form">
+          <input type="email" placeholder="Get weekly event updates..." aria-label="Email for newsletter">
+          <button type="button">Subscribe</button>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Sports</h4>
+        <ul>
+          <li><a href="/sports/powerlifting/">Powerlifting</a></li>
+          <li><a href="/sports/hyrox/">Hyrox</a></li>
+          <li><a href="/sports/crossfit/">CrossFit</a></li>
+          <li><a href="/sports/strongman/">Strongman</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="/events/">All Events</a></li>
+          <li><a href="/submit/">Submit an Event</a></li>
+          <li><a href="/advertise/">Advertise</a></li>
+          <li><a href="/about/">About</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="{{ .Site.Params.social.instagram }}" rel="noopener" target="_blank">Instagram</a></li>
+          <li><a href="{{ .Site.Params.social.youtube }}" rel="noopener" target="_blank">YouTube</a></li>
+          <li><a href="/index.xml">RSS Feed</a></li>
+          <li><a href="mailto:hello@liftingsmeets.com">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; {{ now.Year }} LiftingMeets. All rights reserved.</span>
+      <span>
+        <a href="/privacy/">Privacy</a> &middot;
+        <a href="/terms/">Terms</a> &middot;
+        <a href="/imprint/">Imprint</a>
+      </span>
+    </div>
+  </div>
+</footer>

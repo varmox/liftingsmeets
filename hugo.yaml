@@ -1,0 +1,76 @@
+baseURL: "https://liftingsmeets.com/"
+languageCode: "en-us"
+title: "LiftingMeets — Find Your Next Competition"
+paginate: 12
+
+params:
+  description: "Discover Powerlifting, Hyrox, CrossFit & Strongman events worldwide. Filter by sport, date, location and level."
+  tagline: "Find Your Next Competition"
+  author: "LiftingMeets"
+  sports:
+    - name: Powerlifting
+      slug: powerlifting
+      icon: "🏋️"
+      color: "#E53E3E"
+      description: "Squat, Bench, Deadlift — test your absolute strength"
+    - name: Hyrox
+      slug: hyrox
+      icon: "🏃"
+      color: "#ED8936"
+      description: "The World Series of Fitness Racing"
+    - name: CrossFit
+      slug: crossfit
+      icon: "💪"
+      color: "#4299E1"
+      description: "Functional fitness competitions for every level"
+    - name: Strongman
+      slug: strongman
+      icon: "🪨"
+      color: "#48BB78"
+      description: "Atlas Stones, Log Press, Deadlifts and more"
+  social:
+    instagram: "https://instagram.com/liftingsmeets"
+    youtube: "https://youtube.com/@liftingsmeets"
+  googleAdsClientId: "ca-pub-XXXXXXXXXX"
+
+taxonomies:
+  sport: sports
+  tag: tags
+  region: regions
+  level: levels
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+
+outputs:
+  home:
+    - HTML
+    - RSS
+    - JSON
+  section:
+    - HTML
+    - RSS
+    - JSON
+
+menus:
+  main:
+    - name: Events
+      url: /events/
+      weight: 1
+    - name: Powerlifting
+      url: /sports/powerlifting/
+      weight: 2
+    - name: Hyrox
+      url: /sports/hyrox/
+      weight: 3
+    - name: CrossFit
+      url: /sports/crossfit/
+      weight: 4
+    - name: Strongman
+      url: /sports/strongman/
+      weight: 5
+    - name: Submit Event
+      url: /submit/
+      weight: 6

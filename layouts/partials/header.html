@@ -1,0 +1,19 @@
+<header class="site-header">
+  <div class="container">
+    <a href="/" class="logo">
+      <span>LIFTING</span>MEETS
+    </a>
+    <button class="menu-toggle" aria-label="Toggle menu">&#9776;</button>
+    <nav>
+      <ul class="nav-links">
+        {{ range .Site.Menus.main }}
+          {{ if eq .Name "Submit Event" }}
+            <li><a href="{{ .URL }}" class="btn-submit">{{ .Name }}</a></li>
+          {{ else }}
+            <li><a href="{{ .URL }}">{{ .Name }}</a></li>
+          {{ end }}
+        {{ end }}
+      </ul>
+    </nav>
+  </div>
+</header>

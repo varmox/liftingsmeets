@@ -1,0 +1,130 @@
+{{ define "main" }}
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="container">
+    <h1>Find Your Next <span class="highlight">Competition</span></h1>
+    <p>The #1 directory for Powerlifting, Hyrox, CrossFit &amp; Strongman events worldwide. Search, filter, and register.</p>
+
+    <form class="search-bar" onsubmit="heroSearch(event)">
+      <input type="text" name="q" placeholder="Search events, cities, or organizers...">
+      <select name="sport">
+        <option value="">All Sports</option>
+        <option value="powerlifting">Powerlifting</option>
+        <option value="hyrox">Hyrox</option>
+        <option value="crossfit">CrossFit</option>
+        <option value="strongman">Strongman</option>
+      </select>
+      <button type="submit" class="btn-search">Search</button>
+    </form>
+
+    <div class="stats-bar">
+      <div class="stat">
+        <div class="stat-number">2,400+</div>
+        <div class="stat-label">Events Listed</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">85+</div>
+        <div class="stat-label">Countries</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">4</div>
+        <div class="stat-label">Sports</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">500+</div>
+        <div class="stat-label">Organizers</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Sports Section -->
+<section class="sports-section">
+  <div class="container">
+    <div class="section-title">
+      <h2>Browse by Sport</h2>
+      <p>Choose your discipline and find upcoming competitions near you</p>
+    </div>
+    <div class="sports-grid">
+      {{ range .Site.Params.sports }}
+      <a href="/sports/{{ .slug }}/" class="sport-card" style="--card-accent: {{ .color }};">
+        <div class="sport-icon">{{ .icon }}</div>
+        <h3>{{ .name }}</h3>
+        <p>{{ .description }}</p>
+        <span class="sport-count">View Events &rarr;</span>
+      </a>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+{{ partial "ad-slot.html" (dict "type" "leaderboard" "id" "ad-home-top") }}
+
+<!-- Featured Events -->
+<section class="featured-section">
+  <div class="container">
+    <div class="section-title">
+      <h2>Featured Events</h2>
+      <p>Hand-picked competitions happening soon</p>
+    </div>
+    <div class="events-grid">
+      {{ $events := where .Site.RegularPages "Section" "events" }}
+      {{ range first 6 (sort $events "Params.event_date" "asc") }}
+        {{ partial "event-card.html" . }}
+      {{ end }}
+    </div>
+    <div style="text-align: center; margin-top: 40px;">
+      <a href="/events/" class="btn-primary">View All Events</a>
+    </div>
+  </div>
+</section>
+
+{{ partial "ad-slot.html" (dict "type" "leaderboard" "id" "ad-home-mid") }}
+
+<!-- Upcoming Events List -->
+<section class="events-list-section">
+  <div class="container">
+    <div class="section-title">
+      <h2>Upcoming Events</h2>
+      <p>What's happening next in the world of competitive fitness</p>
+    </div>
+    {{ $sportColors := dict "powerlifting" "#E53E3E" "hyrox" "#ED8936" "crossfit" "#4299E1" "strongman" "#48BB78" }}
+    {{ range first 8 (sort $events "Params.event_date" "asc") }}
+    {{ $sport := .Params.sport | default "powerlifting" }}
+    {{ $color := index $sportColors $sport }}
+    <div class="event-list-item" data-sport="{{ $sport }}" data-region="{{ .Params.region }}">
+      <div class="event-date-block">
+        {{ $date := .Params.event_date | default (.Date.Format "2006-01-02") }}
+        <div class="month">{{ time.AsTime $date | time.Format "Jan" }}</div>
+        <div class="day">{{ time.AsTime $date | time.Format "02" }}</div>
+      </div>
+      <div class="event-list-info">
+        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        <div class="event-list-meta">
+          <span>&#128205; {{ .Params.location | default "TBA" }}</span>
+          <span style="color: {{ $color }}; font-weight: 600;">{{ $sport | title }}</span>
+          <span>{{ .Params.level | default "Open" }}</span>
+        </div>
+      </div>
+      <div class="event-list-actions">
+        <a href="{{ .RelPermalink }}" class="btn-details">Details &rarr;</a>
+      </div>
+    </div>
+    {{ end }}
+  </div>
+</section>
+
+<!-- CTA for Organizers -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-box">
+      <h2>Are You an Event Organizer?</h2>
+      <p>List your competition on LiftingMeets and reach thousands of athletes worldwide. Free listing for verified organizers.</p>
+      <a href="/submit/" class="btn-primary">Submit Your Event</a>
+      <a href="/advertise/" class="btn-secondary">Advertise With Us</a>
+    </div>
+  </div>
+</section>
+
+{{ end }}

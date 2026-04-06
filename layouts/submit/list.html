@@ -1,0 +1,95 @@
+{{ define "main" }}
+<section class="submit-section">
+  <div class="container">
+    <div class="section-title">
+      <h2>Submit Your Event</h2>
+      <p>List your competition on LiftingMeets and reach thousands of athletes worldwide. Free for verified organizers.</p>
+    </div>
+
+    <div class="submit-form">
+      <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <div class="form-group">
+          <label>Event Name *</label>
+          <input type="text" name="event_name" required placeholder="e.g. Iron City Powerlifting Open 2026">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Sport *</label>
+            <select name="sport" required>
+              <option value="">Select sport...</option>
+              <option value="powerlifting">Powerlifting</option>
+              <option value="hyrox">Hyrox</option>
+              <option value="crossfit">CrossFit</option>
+              <option value="strongman">Strongman</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Level *</label>
+            <select name="level" required>
+              <option value="">Select level...</option>
+              <option value="beginner">Beginner Friendly</option>
+              <option value="intermediate">Intermediate</option>
+              <option value="national">National</option>
+              <option value="international">International</option>
+              <option value="pro">Pro / Elite</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Event Date *</label>
+            <input type="date" name="event_date" required>
+          </div>
+          <div class="form-group">
+            <label>End Date (if multi-day)</label>
+            <input type="date" name="end_date">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Location (City, Country) *</label>
+          <input type="text" name="location" required placeholder="e.g. Munich, Germany">
+        </div>
+
+        <div class="form-group">
+          <label>Venue Name</label>
+          <input type="text" name="venue" placeholder="e.g. Olympiahalle">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Organizer Name *</label>
+            <input type="text" name="organizer" required placeholder="Your name or organization">
+          </div>
+          <div class="form-group">
+            <label>Organizer Email *</label>
+            <input type="email" name="email" required placeholder="contact@example.com">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Registration / Website URL</label>
+          <input type="url" name="registration_url" placeholder="https://...">
+        </div>
+
+        <div class="form-group">
+          <label>Entry Fee</label>
+          <input type="text" name="price" placeholder="e.g. $75 / Free">
+        </div>
+
+        <div class="form-group">
+          <label>Event Description</label>
+          <textarea name="description" placeholder="Tell athletes what to expect — weight classes, events, rules, prizes, etc."></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%;">Submit Event for Review</button>
+        <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 12px; text-align: center;">
+          Events are reviewed within 24 hours. Questions? Email <a href="mailto:hello@liftingsmeets.com">hello@liftingsmeets.com</a>
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+{{ end }}

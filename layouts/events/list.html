@@ -1,0 +1,67 @@
+{{ define "main" }}
+<section class="events-list-section">
+  <div class="container">
+    <div class="section-title">
+      <h2>All Events</h2>
+      <p>Browse and filter Powerlifting, Hyrox, CrossFit &amp; Strongman competitions worldwide</p>
+    </div>
+
+    <!-- Filter Bar -->
+    <form class="filter-bar">
+      <input type="text" name="search" placeholder="Search events, cities, organizers...">
+      <select name="sport">
+        <option value="">All Sports</option>
+        <option value="powerlifting">Powerlifting</option>
+        <option value="hyrox">Hyrox</option>
+        <option value="crossfit">CrossFit</option>
+        <option value="strongman">Strongman</option>
+      </select>
+      <select name="region">
+        <option value="">All Regions</option>
+        <option value="north-america">North America</option>
+        <option value="europe">Europe</option>
+        <option value="asia">Asia</option>
+        <option value="oceania">Oceania</option>
+        <option value="south-america">South America</option>
+        <option value="africa">Africa</option>
+      </select>
+      <select name="level">
+        <option value="">All Levels</option>
+        <option value="beginner">Beginner Friendly</option>
+        <option value="intermediate">Intermediate</option>
+        <option value="national">National</option>
+        <option value="international">International</option>
+        <option value="pro">Pro / Elite</option>
+      </select>
+      <button type="button" class="btn-filter">Apply Filters</button>
+    </form>
+
+    <p class="results-count" style="color: var(--text-muted); margin-bottom: 24px; font-size: 0.9rem;">
+      {{ len .RegularPages }} events found
+    </p>
+
+    {{ partial "ad-slot.html" (dict "type" "leaderboard" "id" "ad-events-top") }}
+
+    <div class="events-grid">
+      {{ range sort .RegularPages "Params.event_date" "asc" }}
+        {{ partial "event-card.html" . }}
+      {{ end }}
+    </div>
+
+    {{ partial "ad-slot.html" (dict "type" "leaderboard" "id" "ad-events-bottom") }}
+
+    {{ template "_internal/pagination.html" . }}
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-box">
+      <h2>Missing an Event?</h2>
+      <p>Know about a competition that's not listed yet? Help the community by submitting it.</p>
+      <a href="/submit/" class="btn-primary">Submit an Event</a>
+    </div>
+  </div>
+</section>
+{{ end }}
